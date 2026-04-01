@@ -146,13 +146,8 @@ export default class CurrentVcardWpWebPart extends BaseClientSideWebPart<ICurren
               </div>
             </div>
           </div>
-
         </div>
 
-        ${this.properties.description ? `
-        <div style="text-align: center; margin-top: 48px; color: #64748b; font-size: 14.5px;">
-          ${this.properties.description}
-        </div>` : ''}
 
       </div>
     `;
