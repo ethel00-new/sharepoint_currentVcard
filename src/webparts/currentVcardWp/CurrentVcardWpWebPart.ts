@@ -30,132 +30,127 @@ export default class CurrentVcardWpWebPart extends BaseClientSideWebPart<ICurren
     const qrDataUrl = await this._generateQRCode(vCard);
 
     this.domElement.innerHTML = `
-      <div style="padding: 32px 20px; font-family: 'Segoe UI', system-ui, sans-serif; max-width: 960px; margin: 0 auto;">
+      <div style="padding: 40px 20px; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; max-width: 1000px; margin: 0 auto; background: #f9fafb;">
         
-        <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start;">
+        <div style="display: flex; justify-content: center;">
 
-          <!-- Name Card -->
-          <div style="flex: 1; min-width: 380px;">
+          <!-- Enhanced Name Card -->
+          <div style="width: 100%; max-width: 720px;">
             <div style="
               background: white;
-              border-radius: 24px;
-              box-shadow: 0 15px 40px rgba(0, 0, 0, 0.10),
-                        0 2px 10px rgba(0, 0, 0, 0.06);
+              border-radius: 28px;
+              box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12),
+                          0 4px 12px rgba(0, 0, 0, 0.06);
               overflow: hidden;
-              border: 1px solid #f0f0f0;
+              border: 1px solid #e5e7eb;
             ">
 
-              <!-- Accent Bar -->
-              <div style="height: 10px; background: linear-gradient(90deg, #0078d4, #106ebe, #3b99f4);"></div>
+              <!-- Top Accent -->
+              <div style="height: 14px; background: linear-gradient(90deg, #0078d4, #2b88e0, #5ba4f0);"></div>
               
-              <div style="padding: 40px 36px 36px;">
-                
-                <!-- Avatar + Name -->
-                <div style="display: flex; align-items: center; gap: 28px; margin-bottom: 36px;">
-                  <div style="
-                    width: 108px;
-                    height: 108px;
-                    background: linear-gradient(135deg, #0078d4, #005a9e);
-                    color: white;
-                    font-size: 42px;
-                    font-weight: 700;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    border-radius: 50%;
-                    flex-shrink: 0;
-                    box-shadow: 0 10px 30px rgba(0, 120, 212, 0.4);
-                    border: 6px solid white;
-                  ">
-                    ${initials}
+              <div style="padding: 48px 52px; display: flex; gap: 52px; align-items: flex-start;">
+
+                <!-- Left: Avatar + Details -->
+                <div style="flex: 1;">
+                  <div style="display: flex; align-items: center; gap: 32px; margin-bottom: 38px;">
+                    <div style="
+                      width: 50px;
+                      height: 50px;
+                      background: linear-gradient(135deg, #0078d4, #005a9e);
+                      color: white;
+                      font-size: 20px;
+                      font-weight: 700;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      border-radius: 50%;
+                      flex-shrink: 0;
+                      box-shadow: 0 5px 10px rgba(0, 120, 212, 0.38);
+                      border: 7px solid #ffffff;
+                      position: relative;
+                    ">
+                      ${initials}
+                      <div style="position: absolute; inset: -4px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.6);"></div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                      <h2 style="margin: 0 0 6px 0; font-size: 29px; font-weight: 600; color: #1f2937; line-height: 1.05;">
+                        ${user.displayName ?? 'N/A'}
+                      </h2>
+                      <p style="margin: 0; color: #475569; font-size: 17.5px; font-weight: 500;">
+                        ${user.jobTitle ?? 'No title available'}
+                      </p>
+                    </div>
                   </div>
-                  
-                  <div>
-                    <h2 style="margin: 0 0 10px 0; font-size: 28px; font-weight: 600; color: #1f2937;">
-                      ${user.displayName ?? 'N/A'}
-                    </h2>
-                    <p style="margin: 0; color: #475569; font-size: 17px; font-weight: 500;">
-                      ${user.jobTitle ?? 'No title available'}
-                    </p>
+
+                  <!-- Contact Info -->
+                  <div style="display: flex; flex-direction: column; gap: 26px; font-size: 16px;">
+
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                      <div style="width: 28px; font-size: 24px; color: #3b82f6; text-align: center;">✉️</div>
+                      <div style="flex: 1;">
+                        <div style="font-size: 12.8px; color: #64748b; font-weight: 500; letter-spacing: 0.6px;">EMAIL</div>
+                        <a href="mailto:${user.mail || user.userPrincipalName}" 
+                          style="color: #1e40af; font-weight: 500; text-decoration: none;">
+                          ${user.mail || user.userPrincipalName || 'N/A'}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                      <div style="width: 28px; font-size: 24px; color: #3b82f6; text-align: center;">📱</div>
+                      <div style="flex: 1;">
+                        <div style="font-size: 12.8px; color: #64748b; font-weight: 500; letter-spacing: 0.6px;">MOBILE</div>
+                        <div style="font-weight: 500; color: #1f2937;">
+                          ${user.mobilePhone || user.businessPhones?.[0] || 'N/A'}
+                        </div>
+                      </div>
+                    </div>
+
+                    ${user.officeLocation ? `
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                      <div style="width: 28px; font-size: 24px; color: #3b82f6; text-align: center;">🏢</div>
+                      <div style="flex: 1;">
+                        <div style="font-size: 12.8px; color: #64748b; font-weight: 500; letter-spacing: 0.6px;">OFFICE</div>
+                        <div style="font-weight: 500; color: #1f2937;">
+                          ${user.officeLocation}
+                        </div>
+                      </div>
+                    </div>` : ''}
+
                   </div>
                 </div>
 
-                <!-- Contact Info -->
-                <div style="display: flex; flex-direction: column; gap: 24px; font-size: 15.8px;">
-                  
-                  <div style="display: flex; align-items: center; gap: 18px;">
-                    <div style="width: 28px; color: #64748b; font-size: 23px; text-align: center;">✉️</div>
-                    <div>
-                      <div style="font-size: 13px; color: #64748b; letter-spacing: 0.5px; margin-bottom: 2px;">EMAIL</div>
-                      <a href="mailto:${user.mail || user.userPrincipalName}" 
-                         style="color: #0f172a; font-weight: 500; text-decoration: none;">
-                        ${user.mail || user.userPrincipalName || 'N/A'}
-                      </a>
-                    </div>
-                  </div>
+                <!-- Right: QR Code -->
+                <div style="flex: 0 0 245px; text-align: center; padding-left: 10px; border-left: 1px solid #e2e8f0;">
 
-                  <div style="display: flex; align-items: center; gap: 18px;">
-                    <div style="width: 28px; color: #64748b; font-size: 23px; text-align: center;">📱</div>
-                    <div>
-                      <div style="font-size: 13px; color: #64748b; letter-spacing: 0.5px; margin-bottom: 2px;">MOBILE</div>
-                      <div style="font-weight: 500; color: #0f172a;">
-                        ${user.mobilePhone || user.businessPhones?.[0] || 'N/A'}
-                      </div>
+                  ${qrDataUrl ? `
+                    <div style="
+                      background: #f8fafc;
+                      padding: 10px;
+                      border-radius: 20px;
+                      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+                    ">
+                      <img src="${qrDataUrl}" 
+                          alt="vCard QR Code" 
+                          style="width: 208px; height: 208px; border-radius: 12px; display: block; margin: 0 auto;">
                     </div>
-                  </div>
-
-                  ${user.officeLocation ? `
-                  <div style="display: flex; align-items: center; gap: 18px;">
-                    <div style="width: 28px; color: #64748b; font-size: 23px; text-align: center;">🏢</div>
-                    <div>
-                      <div style="font-size: 13px; color: #64748b; letter-spacing: 0.5px; margin-bottom: 2px;">OFFICE</div>
-                      <div style="font-weight: 500; color: #0f172a;">
-                        ${user.officeLocation}
-                      </div>
+                  ` : `
+                    <div style="color: #dc2626; padding: 50px 20px; background: #fef2f2; border-radius: 16px;">
+                      Failed to generate QR code
                     </div>
-                  </div>` : ''}
+                  `}
 
                 </div>
+
               </div>
             </div>
-          </div>
-
-          <!-- QR Code Section -->
-          <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-            
-            <div style="margin-bottom: 28px;">
-              <div style="font-size: 17px; font-weight: 600; color: #1e2937; margin-bottom: 6px;">
-                Scan to save contact
-              </div>
-              <div style="font-size: 14px; color: #64748b;">
-                Point your phone camera at the QR code
-              </div>
-            </div>
-
-            ${qrDataUrl ? `
-              <div style="
-                background: white; 
-                padding: 24px; 
-                border-radius: 24px; 
-                box-shadow: 0 15px 45px rgba(0,0,0,0.12);
-                border: 1px solid #f1f5f9;
-              ">
-                <img src="${qrDataUrl}" 
-                     alt="vCard QR Code" 
-                     style="width: 260px; height: 260px; border-radius: 12px;">
-              </div>
-            ` : `
-              <div style="color: #dc2626; padding: 60px 40px; background: #fef2f2; border-radius: 16px;">
-                Failed to generate QR code
-              </div>
-            `}
-
           </div>
 
         </div>
 
         ${this.properties.description ? `
-        <div style="text-align: center; margin-top: 40px; color: #64748b; font-size: 14px;">
+        <div style="text-align: center; margin-top: 48px; color: #64748b; font-size: 14.5px;">
           ${this.properties.description}
         </div>` : ''}
 
@@ -165,7 +160,6 @@ export default class CurrentVcardWpWebPart extends BaseClientSideWebPart<ICurren
 
   private _getInitials(displayName: string | null | undefined): string {
     if (!displayName) return '??';
-
     return displayName
       .trim()
       .split(/\s+/)
@@ -178,10 +172,10 @@ export default class CurrentVcardWpWebPart extends BaseClientSideWebPart<ICurren
   private async _generateQRCode(vCard: string): Promise<string> {
     try {
       return await QRCode.toDataURL(vCard, {
-        width: 280,
-        margin: 2,
+        width: 300,        // Increased quality
+        margin: 1,
         color: { 
-          dark: '#0f172a', 
+          dark: '#111827', 
           light: '#ffffff' 
         }
       });
