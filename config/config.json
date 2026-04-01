@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "current-vcard-wp-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/currentVcardWp/CurrentVcardWpWebPart.js",
+          "manifest": "./src/webparts/currentVcardWp/CurrentVcardWpWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "CurrentVcardWpWebPartStrings": "lib/webparts/currentVcardWp/loc/{locale}.js"
+  }
+}

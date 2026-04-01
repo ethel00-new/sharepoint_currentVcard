@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.22.2",
+    "sdksVersions": {},
+    "version": "1.22.2",
+    "libraryName": "current-vcard",
+    "libraryId": "caf7e978-2d1a-44ad-8fa4-cce85cb26d16",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "currentVcard",
+    "solutionShortDescription": "currentVcard description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
